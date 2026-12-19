@@ -1,123 +1,61 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { ArrowUp, ArrowUpRight, socialIcons } from "./Icons";
+import useFrameScroll from "../hooks/useFrameScroll";
 
-const LinkedInIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
+function Footer({ person }) {
+  const [showTop, setShowTop] = useState(false);
 
-const GithubIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const TwitterIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-  </svg>
-);
-
-const InstagramIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
-
-const FacebookIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const ArrowUpIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m18 15-6-6-6 6" />
-  </svg>
-);
-
-const iconMap = {
-  linkedin: LinkedInIcon,
-  github: GithubIcon,
-  twitter: TwitterIcon,
-  instagram: InstagramIcon,
-  facebook: FacebookIcon,
-};
-
-function Footer({ data }) {
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  if (!data) return null;
-
-  const { social, name, email } = data;
-  const currentYear = new Date().getFullYear();
+  useFrameScroll(() => {
+    // The pinned product reel has its own rail and progress bar, so keep the button out of its way.
+    const reel = document.getElementById("products");
+    const r = reel && reel.dataset.mode === "pin" ? reel.getBoundingClientRect() : null;
+    const inReel = r && r.top <= 0 && r.bottom >= window.innerHeight * 0.6;
+    setShowTop(window.scrollY > 600 && !inReel);
+  });
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-left">
-          <h3>Let's Work Together</h3>
-          <p>Always open to interesting projects and collaborations.</p>
-          <a href={`mailto:${email}`} className="footer-email">
-            {email} <span className="footer-email-arrow">&rarr;</span>
+    <footer className="footer" id="contact">
+      <div className="wrap">
+        <div className="footer-cta" data-reveal>
+          <p className="kicker">Contact</p>
+          <h2 className="footer-title">
+            Get in <em>touch.</em>
+          </h2>
+          <p className="footer-note">Always open to interesting projects and collaborations.</p>
+          <a className="footer-mail" href={`mailto:${person.email}`}>
+            {person.email}
+            <ArrowUpRight />
           </a>
         </div>
 
-        <div className="footer-right">
-          {social && social.length > 0 && (
-            <ul className="social-links">
-              {social.map((network) => {
-                const IconComponent = iconMap[network.icon];
-                return (
-                  <li key={network.name}>
-                    <a
-                      href={network.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="social-link"
-                      aria-label={`Visit ${network.name}`}
-                    >
-                      {IconComponent && <IconComponent />}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+        <div className="footer-bottom">
+          <ul className="social" aria-label="Social links">
+            {person.social.map((s) => {
+              const Icon = socialIcons[s.icon];
+              return (
+                <li key={s.name}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                    {Icon && <Icon />}
+                    <span>{s.name}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="copyright">
+            © {new Date().getFullYear()} {person.name}. Product screenshots taken in December 2026.
+          </p>
         </div>
       </div>
 
-      <div className="footer-bottom">
-        <p className="copyright">
-          &copy; {currentYear} {name}
-        </p>
-
-        <button
-          className={`back-to-top ${showBackToTop ? "visible" : ""}`}
-          onClick={scrollToTop}
-          aria-label="Back to top"
-        >
-          Back to Top
-          <ArrowUpIcon />
-        </button>
-      </div>
+      <button
+        type="button"
+        className={`to-top ${showTop ? "is-on" : ""}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+      >
+        <ArrowUp />
+      </button>
     </footer>
   );
 }

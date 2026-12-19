@@ -1,47 +1,40 @@
-import React, { useState, useEffect } from "react";
-import "./App.css";
-import Header from "./Components/Header";
-import Highlights from "./Components/Highlights";
-import Projects from "./Components/Projects";
+import React from "react";
+import "./styles/base.css";
+import "./styles/hero.css";
+import "./styles/showcase.css";
+import "./styles/sections.css";
+import site from "./data/site.json";
+import Nav from "./Components/Nav";
+import Hero from "./Components/Hero";
+import Manifesto from "./Components/Manifesto";
+import Showcase from "./Components/Showcase";
+import Archive from "./Components/Archive";
+import Numbers from "./Components/Numbers";
 import Experience from "./Components/Experience";
 import About from "./Components/About";
 import Footer from "./Components/Footer";
-import Nav from "./Components/Nav";
+import useReveal from "./hooks/useReveal";
 
 function App() {
-  const [resumeData, setResumeData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/resumeData.json`)
-      .then((response) => response.json())
-      .then((data) => {
-        setResumeData(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error loading resume data:", error);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="loading">
-        <div className="loading-spinner"></div>
-      </div>
-    );
-  }
+  const { person, products, archive, stats, experience, speaking, skills, education } = site;
+  useReveal();
 
   return (
     <div className="App">
+      <a className="skip-link" href="#products">
+        Skip to products
+      </a>
       <Nav />
-      <Header data={resumeData?.main} />
-      <Highlights data={resumeData?.main} />
-      <Projects data={resumeData?.main} />
-      <Experience data={resumeData?.main} />
-      <About data={resumeData?.main} />
-      <Footer data={resumeData?.main} />
+      <main>
+        <Hero person={person} products={products} />
+        <Manifesto text={person.manifesto} />
+        <Showcase products={products} />
+        <Archive items={archive} />
+        <Numbers stats={stats} />
+        <Experience experience={experience} skills={skills} education={education} speaking={speaking} />
+        <About person={person} />
+      </main>
+      <Footer person={person} />
     </div>
   );
 }

@@ -1,36 +1,43 @@
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
+import useFrameScroll from "../hooks/useFrameScroll";
+
+const links = [
+  ["Products", "#products"],
+  ["More work", "#more"],
+  ["Experience", "#experience"],
+  ["About", "#about"],
+];
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const barRef = useRef(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      setScrollProgress(Math.min(progress, 100));
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  useFrameScroll(() => {
+    const y = window.scrollY || window.pageYOffset || 0;
+    setScrolled(y > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (barRef.current) barRef.current.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+  });
 
   return (
-    <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
-      <a href="#home" className="nav-logo">
-        DD<span>.</span>
+    <nav className={`nav ${scrolled ? "is-scrolled" : ""}`} aria-label="Primary">
+      <a href="#top" className="nav-logo" aria-label="Damian Domżalski, back to top">
+        <span className="nav-mark">DD</span>
+        <span className="nav-word">Damian Domżalski</span>
       </a>
       <ul className="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        {links.map(([label, href]) => (
+          <li key={href}>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
       </ul>
-      <div
-        className="scroll-progress"
-        style={{ width: `${scrollProgress}%` }}
-      />
+      <a href="#contact" className="nav-cta">
+        Contact
+      </a>
+      <div className="spectrum" aria-hidden="true">
+        <i ref={barRef} />
+      </div>
     </nav>
   );
 }

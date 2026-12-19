@@ -1,15 +1,16 @@
 {
   "short_name": "Damian Domżalski",
-  "name": "Damian Domżalski - Senior Data & Software Engineer",
+  "name": "Damian Domżalski | Senior Data & Software Engineer",
   "icons": [
     {
       "src": "favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0a0a0f",
-  "background_color": "#0a0a0f"
+  "theme_color": "#07070a",
+  "background_color": "#07070a"
 }

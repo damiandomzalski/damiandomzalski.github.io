@@ -1,0 +1,487 @@
+{
+  "person": {
+    "name": "Damian Domżalski",
+    "role": "Senior Data & Software Engineer",
+    "location": "Reda, Poland (remote)",
+    "email": "contact@damiandomzalski.com",
+    "website": "https://damiandomzalski.com",
+    "lede": "At Measure Studio I build data pipelines for a social media intelligence platform. On the side I build and run my own products, including their backends, payments and hosting.",
+    "manifesto": "All six are in production. I build, launch and run each one myself, mostly on Rails and PostgreSQL. Four of them use AI models: for selfie analysis, news summaries, price suggestions and tarot readings.",
+    "bio": [
+      "I have nine years of experience, mostly in Ruby on Rails. At Measure Studio I build the data pipelines and application features behind social media intelligence for major brands. Before that I was a Rails developer and team leader at Netguru.",
+      "On the side I build and launch my own products: FirstVibe, FlashFeed, MamFarta, Monivo, PodZnakiem and Calerne. That includes the database schema, payments and keeping the services running. My whole career has been remote, and I still enjoy the occasional in-person sprint.",
+      "Off the keyboard: swimming, basketball and martial arts."
+    ],
+    "social": [
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/damiandomzalski/",
+        "icon": "linkedin"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/damiandomzalski",
+        "icon": "github"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://twitter.com/damiandomzalski",
+        "icon": "twitter"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://instagram.com/damiandomzalski",
+        "icon": "instagram"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://facebook.com/domzalskidamian",
+        "icon": "facebook"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "firstvibe",
+      "name": "FirstVibe",
+      "domain": "firstvibe.app",
+      "url": "https://firstvibe.app",
+      "kind": "AI, consumer app",
+      "short": "AI selfie analysis",
+      "tagline": "Upload a selfie, get an AI read in about 30 seconds.",
+      "summary": "You get a vibe score, a first impression, green and red flags, a roast mode and an AI caricature. The preview is free. The full report costs from 12.99 zł.",
+      "facts": [
+        {
+          "value": "430K+",
+          "label": "selfies analysed"
+        },
+        {
+          "value": "189+",
+          "label": "countries reached"
+        },
+        {
+          "value": "21",
+          "label": "report sections"
+        }
+      ],
+      "stack": [
+        "Rails 8.1",
+        "Vision AI",
+        "Stripe",
+        "PostgreSQL",
+        "Solid Queue"
+      ],
+      "since": "Feb 2026",
+      "theme": {
+        "c1": "#a35cf5",
+        "c2": "#ec5fb8"
+      }
+    },
+    {
+      "id": "flashfeed",
+      "name": "FlashFeed",
+      "domain": "flashfeed.club",
+      "url": "https://flashfeed.club",
+      "extra": {
+        "label": "Polish edition",
+        "url": "https://flashfeed.pl",
+        "short": "PL"
+      },
+      "kind": "AI, news",
+      "short": "AI news summaries",
+      "tagline": "News stories as short cards, summarised by AI.",
+      "summary": "Swipe through the cards, react with emoji, vote in one-tap polls and join the discussion. The Polish edition is at flashfeed.pl.",
+      "facts": [
+        {
+          "value": "19",
+          "label": "topic feeds"
+        },
+        {
+          "value": "2",
+          "label": "language editions"
+        },
+        {
+          "value": "Claude",
+          "label": "writes the summaries"
+        }
+      ],
+      "stack": [
+        "Rails 8.1",
+        "Claude API",
+        "Hotwire",
+        "Solid Queue & Cable",
+        "Hotwire Native",
+        "PostgreSQL"
+      ],
+      "since": "Mar 2026",
+      "scroll": "steps",
+      "steps": 3,
+      "theme": {
+        "c1": "#fbbf24",
+        "c2": "#ff8a1f"
+      }
+    },
+    {
+      "id": "mamfarta",
+      "name": "MamFarta",
+      "domain": "mamfarta.pl",
+      "url": "https://mamfarta.pl",
+      "kind": "Marketplace, Poland",
+      "short": "Free classifieds",
+      "tagline": "Free classifieds for all of Poland.",
+      "summary": "Buy, sell or swap with people nearby. Claude drafts a listing from your photos: title, category, description and price suggestions. A second model reads swap offers and matches what you give with what you want in return.",
+      "facts": [
+        {
+          "value": "18",
+          "label": "categories"
+        },
+        {
+          "value": "3",
+          "label": "AI price suggestions per listing"
+        },
+        {
+          "value": "30 days",
+          "label": "listing lifetime"
+        }
+      ],
+      "stack": [
+        "Rails 8.1",
+        "PostgreSQL full-text & geo search",
+        "Claude API",
+        "PayU",
+        "Hotwire",
+        "Cloudflare"
+      ],
+      "since": "Oct 2026",
+      "theme": {
+        "c1": "#ff6a4d",
+        "c2": "#ffc93d"
+      }
+    },
+    {
+      "id": "monivo",
+      "name": "Monivo",
+      "domain": "monivo.pl",
+      "url": "https://monivo.pl",
+      "kind": "Fintech, affiliate",
+      "short": "Loan & credit comparison",
+      "tagline": "Compare loans without giving a PESEL.",
+      "summary": "Enter an amount and a term and Monivo ranks matching offers from partners. It explains the ranking, then sends you to the partner to apply. Monivo earns affiliate commissions, so every click, UTM parameter, postback and conversion is recorded.",
+      "facts": [
+        {
+          "value": "93",
+          "label": "partners"
+        },
+        {
+          "value": "163",
+          "label": "products compared"
+        },
+        {
+          "value": "No PESEL",
+          "label": "needed to compare offers"
+        }
+      ],
+      "stack": [
+        "Rails 8.1",
+        "Tailwind 4",
+        "Hotwire",
+        "PostgreSQL",
+        "Affiliate network APIs",
+        "RSpec"
+      ],
+      "since": "Oct 2026",
+      "theme": {
+        "c1": "#6ee7b7",
+        "c2": "#10b981"
+      }
+    },
+    {
+      "id": "podznakiem",
+      "name": "PodZnakiem",
+      "domain": "podznakiem.pl",
+      "url": "https://podznakiem.pl",
+      "kind": "AI, tarot",
+      "short": "Tarot with an AI reader",
+      "tagline": "Tarot readings in Polish, from 5 zł.",
+      "summary": "You shuffle and cut a Rider-Waite deck yourself and the cards turn over one by one. Luna, a virtual reader built on Claude, writes the reading. The first paragraph is free and there is no account to create.",
+      "facts": [
+        {
+          "value": "78",
+          "label": "cards"
+        },
+        {
+          "value": "7",
+          "label": "spreads"
+        },
+        {
+          "value": "5 zł",
+          "label": "per full reading"
+        }
+      ],
+      "stack": [
+        "Static site generator",
+        "Node API",
+        "Claude Sonnet & Haiku",
+        "Stripe Checkout",
+        "PostgreSQL"
+      ],
+      "since": "Oct 2026",
+      "theme": {
+        "c1": "#e8c97e",
+        "c2": "#2fa58b"
+      }
+    },
+    {
+      "id": "calerne",
+      "name": "Calerne",
+      "domain": "calerne.pl",
+      "url": "https://calerne.pl",
+      "kind": "E-commerce, furniture",
+      "short": "Furniture store",
+      "tagline": "A furniture store built around two curated collections.",
+      "summary": "Contemporary and Scandi collections replace a long product list. Items ship straight from suppliers. A supplier order is placed only after the server confirms the payment.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "curated collections"
+        },
+        {
+          "value": "Prepaid",
+          "label": "checkout"
+        },
+        {
+          "value": "Dropship",
+          "label": "no stock held"
+        }
+      ],
+      "stack": [
+        "Rails 8.1",
+        "PostgreSQL",
+        "Hotwire",
+        "Supplier feed import",
+        "libvips"
+      ],
+      "since": "Dec 2026",
+      "theme": {
+        "c1": "#ebd2ae",
+        "c2": "#b8956a"
+      }
+    }
+  ],
+  "archive": [
+    {
+      "name": "KG-Complex",
+      "year": "2026",
+      "kind": "Client",
+      "status": "Live",
+      "url": "https://kamilgorzalka.pl",
+      "preview": "also-kgcomplex.webp",
+      "blurb": "Website and client portal for a property maintenance company in the Tri-City. Each job is documented with photos and a monthly PDF report.",
+      "tags": [
+        "Rails",
+        "Client portal"
+      ]
+    },
+    {
+      "name": "Pol-Franc",
+      "year": "2026",
+      "kind": "Website",
+      "status": "Live",
+      "url": "https://pol-franc.pl",
+      "preview": "also-polfranc.webp",
+      "blurb": "Static, SEO-focused site for a car buying service in the Tri-City: 30+ pages and a lead form, with a quote promised within two hours.",
+      "tags": [
+        "Static HTML",
+        "Local SEO"
+      ]
+    },
+    {
+      "name": "Northstar Tactical Logistics",
+      "year": "2026",
+      "kind": "Client",
+      "status": "Live",
+      "url": "https://damiandomzalski.com/northstar-site/",
+      "preview": "also-northstar.webp",
+      "blurb": "Single-file site for a defence logistics company in Poznań, styled as a tactical console. Plain JavaScript with inline SVG artwork and no build step.",
+      "tags": [
+        "Vanilla JS",
+        "Inline SVG"
+      ]
+    },
+    {
+      "name": "ZgadajmySie",
+      "year": "2025",
+      "kind": "Product",
+      "status": "Paused",
+      "blurb": "Group scheduling polls. You share a link, everyone votes on dates (anonymously if they like) and the app picks the best slot.",
+      "tags": [
+        "Rails API",
+        "TypeScript"
+      ]
+    },
+    {
+      "name": "smarti.salon",
+      "year": "2026",
+      "kind": "Product",
+      "status": "Paused",
+      "blurb": "Profitability dashboard for beauty salon owners. It shows what each service earns after materials, labour, equipment and fixed costs.",
+      "tags": [
+        "Rails 8",
+        "Hotwire",
+        "Charts"
+      ]
+    },
+    {
+      "name": "Judge",
+      "year": "2026",
+      "kind": "Lab",
+      "status": "Paused",
+      "blurb": "Scores combat sports fights round by round. It samples frames from a video and asks Claude's vision model for a 10-point scorecard, a verdict and a confidence level.",
+      "tags": [
+        "Claude vision",
+        "Rails"
+      ]
+    },
+    {
+      "name": "AlphaWire",
+      "year": "2026",
+      "kind": "Lab",
+      "status": "Private",
+      "blurb": "Research feed built on SEC Form 4 insider filings, which are ingested, parsed and scored.",
+      "tags": [
+        "Data pipeline",
+        "Rails",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Mission Control",
+      "year": "2026",
+      "kind": "Tool",
+      "status": "Private",
+      "blurb": "Personal operations console for a 5-inch USB-C display, showing service uptime, hosting costs and alerts.",
+      "tags": [
+        "React",
+        "Node",
+        "Vite"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "value": "430K+",
+      "label": "selfies analysed by FirstVibe"
+    },
+    {
+      "value": "189+",
+      "label": "countries reached"
+    },
+    {
+      "value": "6",
+      "label": "own products live in production"
+    },
+    {
+      "value": "10M+",
+      "label": "posts analysed at Measure Studio"
+    },
+    {
+      "value": "9+",
+      "label": "years building web apps"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Measure Studio",
+      "role": "Senior Data & Software Engineer",
+      "period": "Current",
+      "url": "https://measure.studio",
+      "description": "Data pipelines, analytics features and core application work for a social media intelligence platform used by top brands and agencies."
+    },
+    {
+      "company": "Independent products",
+      "role": "Founder & Builder",
+      "period": "Ongoing",
+      "url": "#products",
+      "description": "FirstVibe, FlashFeed, MamFarta, Monivo, PodZnakiem and Calerne: built, launched and operated end to end."
+    },
+    {
+      "company": "Netguru",
+      "role": "Ruby on Rails Developer & Team Leader",
+      "period": "Previous",
+      "url": "https://www.netguru.com",
+      "description": "Built Rails applications for international clients. Led remote development teams and mentored developers."
+    }
+  ],
+  "speaking": {
+    "event": "Zdalna Liderkonferencja",
+    "organiser": "Programista magazine",
+    "date": "7 April 2021",
+    "title": "Good Practices in Programming",
+    "original": "Dobre praktyki w programowaniu",
+    "description": "Habits and good practices worth adopting at the start of a programming career, to make daily work easier and keep code quality high.",
+    "url": "https://programistamag.pl/zdalna-liderkonferencja/"
+  },
+  "skills": [
+    {
+      "group": "Backend",
+      "items": [
+        "Ruby",
+        "Ruby on Rails 8",
+        "PostgreSQL",
+        "REST APIs",
+        "Background jobs"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "Data pipelines",
+        "ETL",
+        "Analytics",
+        "Data modelling"
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        "Claude & OpenAI APIs",
+        "Vision models",
+        "Structured outputs",
+        "Prompt design"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "React",
+        "Hotwire",
+        "Tailwind CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Payments & Ops",
+      "items": [
+        "Stripe",
+        "PayU",
+        "Render",
+        "Cloudflare",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "group": "Product & Leadership",
+      "items": [
+        "Team leadership",
+        "Remote collaboration",
+        "Shipping MVPs"
+      ]
+    }
+  ],
+  "education": {
+    "school": "Gdynia Maritime University",
+    "degree": "Bachelor's degree, IT Technology",
+    "period": "2014 to 2017"
+  }
+}

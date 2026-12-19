@@ -45,7 +45,7 @@ function Showcase({ products }) {
   const measure = useCallback(() => {
     chapterEls.current.forEach((chapter) => {
       if (!chapter) return;
-      chapter.querySelectorAll(".browser-view, .phone-view").forEach((frame) => {
+      chapter.querySelectorAll(".browser-view, .phone-page").forEach((frame) => {
         const img = frame.firstElementChild;
         if (!img || !img.naturalWidth) return;
         const shown = frame.clientWidth * (img.naturalHeight / img.naturalWidth);

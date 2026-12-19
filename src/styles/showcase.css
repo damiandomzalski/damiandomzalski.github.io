@@ -317,17 +317,13 @@
   position: absolute;
   left: 0;
   top: 6%;
-  width: 90%;
-  transform: perspective(1900px) rotateY(-8deg) rotateX(3deg);
-  transform-origin: 70% 50%;
+  width: 86%;
 }
 .chapter-phone {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 26%;
-  transform: perspective(1900px) rotateY(-11deg) rotateX(3deg);
-  transform-origin: 40% 60%;
+  width: 29%;
 }
 
 /* the captured pages scroll with the page scroll */
@@ -425,7 +421,7 @@
     padding: 13px 20px;
   }
   .chapter-phone {
-    width: 29%;
+    width: 34%;
   }
   .rail {
     display: none;

@@ -10,17 +10,29 @@ export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 export const smoothstep = (t) => t * t * (3 - 2 * t);
 export const pad = (n) => String(n).padStart(2, "0");
 
-// "#a35cf5" -> "163, 92, 245", for use inside rgba(var(--c1-rgb), 0.3)
-const rgbOf = (hex) => {
+// "#a35cf5" -> [163, 92, 245]
+const channels = (hex) => {
   const h = hex.replace("#", "");
   const n = parseInt(h.length === 3 ? h.replace(/(.)/g, "$1$1") : h, 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 
-// CSS custom properties for one product's colours.
-export const themeVars = (theme) => ({
-  "--c1": theme.c1,
-  "--c2": theme.c2,
-  "--c1-rgb": rgbOf(theme.c1),
-  "--c2-rgb": rgbOf(theme.c2),
-});
+// Dark text on light backgrounds, white text on dark ones.
+const inkOn = (hex) => {
+  const [r, g, b] = channels(hex);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? "#111114" : "#ffffff";
+};
+
+// CSS custom properties for one product: its two accent colours (also as rgb channels for rgba()) and the
+// colour of the page header, which the phone's status bar continues.
+export const themeVars = (theme) => {
+  const bar = theme.bar || "#0b0b10";
+  return {
+    "--c1": theme.c1,
+    "--c2": theme.c2,
+    "--c1-rgb": channels(theme.c1).join(", "),
+    "--c2-rgb": channels(theme.c2).join(", "),
+    "--bar": bar,
+    "--bar-ink": inkOn(bar),
+  };
+};

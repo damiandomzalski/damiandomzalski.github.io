@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Browser, Phone } from "./Device";
 import { ArrowDown } from "./Icons";
 import useReducedMotion from "../hooks/useReducedMotion";
+import useSwipe from "../hooks/useSwipe";
 import { asset, pad, shot, themeVars } from "../utils/assets";
 import { goToProduct } from "../utils/scroll";
 
@@ -11,17 +12,23 @@ const INTERVAL = 4200;
 function Hero({ person, products }) {
   const n = products.length;
   const reduced = useReducedMotion();
-  const [active, setActive] = useState(0);
+  // `prev` is the slide that just left and `dir` the direction of travel (1 = next, -1 = back).
+  const [view, setView] = useState({ active: 0, prev: -1, dir: 1 });
+  const { active, prev, dir } = view;
   const [paused, setPaused] = useState(false);
+  const [swiped, setSwiped] = useState(false);
   const [reach, setReach] = useState(1); // slides up to this index have their screenshots fetched
   const heroRef = useRef(null);
+  const stageRef = useRef(null);
   const rigRef = useRef(null);
+
+  const move = (to, d) => setView((v) => (v.active === to ? v : { active: to, prev: v.active, dir: d }));
 
   // Auto-advance through the products (pauses on hover, when the tab is hidden or with reduced motion).
   useEffect(() => {
     if (reduced || paused) return undefined;
     const id = setInterval(() => {
-      if (!document.hidden) setActive((i) => (i + 1) % n);
+      if (!document.hidden) setView((v) => ({ active: (v.active + 1) % n, prev: v.active, dir: 1 }));
     }, INTERVAL);
     return () => clearInterval(id);
   }, [reduced, paused, n]);
@@ -30,7 +37,7 @@ function Hero({ person, products }) {
     setReach((r) => Math.max(r, active + 1));
   }, [active]);
 
-  // Pointer parallax for the device rig (mouse only).
+  // Pointer tilt for the device rig (mouse only). The devices stay flat and sharp until the pointer moves.
   useEffect(() => {
     const hero = heroRef.current;
     const rig = rigRef.current;
@@ -40,8 +47,8 @@ function Hero({ person, products }) {
     let ny = 0;
     const apply = () => {
       raf = 0;
-      rig.style.setProperty("--rx", `${(-ny * 7).toFixed(2)}deg`);
-      rig.style.setProperty("--ry", `${(nx * 9).toFixed(2)}deg`);
+      rig.style.setProperty("--rx", `${(-ny * 2.6).toFixed(2)}deg`);
+      rig.style.setProperty("--ry", `${(nx * 3.6).toFixed(2)}deg`);
     };
     const onMove = (e) => {
       if (e.pointerType && e.pointerType !== "mouse") return;
@@ -65,9 +72,15 @@ function Hero({ person, products }) {
   }, [reduced]);
 
   const select = (i) => {
-    setActive(i);
+    move(i, i >= active ? 1 : -1);
     setPaused(true);
   };
+
+  useSwipe(stageRef, (d) => {
+    setSwiped(true);
+    move((active + d + n) % n, d);
+    setPaused(true);
+  });
 
   const current = products[active];
   const count = WORDS[n] || String(n);
@@ -135,27 +148,19 @@ function Hero({ person, products }) {
           </ol>
         </div>
 
-        <div className="stage" aria-hidden="true">
-          <div className="stage-rig" ref={rigRef}>
+        <div className="stage" ref={stageRef} onPointerDown={() => setReach(n - 1)} aria-hidden="true">
+          <div className="stage-rig" ref={rigRef} style={{ "--dir": dir }}>
             {products.map((p, i) => (
-              <div key={p.id} className={`stage-slide ${i === active ? "is-on" : ""}`} style={themeVars(p.theme)}>
+              <div
+                key={p.id}
+                className={`stage-slide ${i === active ? "is-on" : i === prev ? "is-out" : ""}`}
+                style={themeVars(p.theme)}
+              >
                 <Browser url={p.domain} className="stage-browser">
-                  <img
-                    className="stage-shot"
-                    src={i <= reach ? shot(p.id, "d-top") : undefined}
-                    alt=""
-                    decoding="async"
-                    draggable="false"
-                  />
+                  <img src={i <= reach ? shot(p.id, "d-top") : undefined} alt="" decoding="async" draggable="false" />
                 </Browser>
                 <Phone className="stage-phone">
-                  <img
-                    className="stage-shot"
-                    src={i <= reach ? shot(p.id, "m-top") : undefined}
-                    alt=""
-                    decoding="async"
-                    draggable="false"
-                  />
+                  <img src={i <= reach ? shot(p.id, "m-top") : undefined} alt="" decoding="async" draggable="false" />
                 </Phone>
                 <span className="stage-tag">
                   <i className="live-dot" />
@@ -179,6 +184,8 @@ function Hero({ person, products }) {
               </button>
             ))}
           </div>
+
+          {!swiped && <p className="stage-hint">Swipe to switch products</p>}
         </div>
       </div>
 

@@ -40,6 +40,27 @@ export const Lock = (p) => (
   </svg>
 );
 
+// Signal, Wi-Fi and battery glyphs for the phone's status bar.
+export const StatusIcons = (p) => (
+  <svg viewBox="0 0 64 12" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <rect x="0" y="8" width="3" height="4" rx="0.8" />
+    <rect x="4.5" y="5.5" width="3" height="6.5" rx="0.8" />
+    <rect x="9" y="3" width="3" height="9" rx="0.8" />
+    <rect x="13.5" y="0.5" width="3" height="11.5" rx="0.8" />
+    <path
+      d="M22.5 4.2a10 10 0 0 1 13 0M25 6.9a6.4 6.4 0 0 1 8 0M27.4 9.3a3 3 0 0 1 3.2 0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <circle cx="29" cy="11" r="1.1" />
+    <rect x="40.5" y="0.5" width="20" height="11" rx="3.4" fill="none" stroke="currentColor" strokeOpacity="0.4" />
+    <rect x="42.2" y="2.2" width="16.6" height="7.6" rx="2" />
+    <rect x="62" y="4" width="1.6" height="4" rx="0.8" opacity="0.45" />
+  </svg>
+);
+
 const LinkedIn = (p) => (
   <svg {...base} width="1em" height="1em" {...p}>
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />

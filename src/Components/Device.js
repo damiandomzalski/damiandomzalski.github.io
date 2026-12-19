@@ -1,5 +1,5 @@
 import React from "react";
-import { Lock } from "./Icons";
+import { Lock, StatusIcons } from "./Icons";
 
 // Decorative device frames around the product captures.
 export function Browser({ url, className = "", children }) {
@@ -19,11 +19,18 @@ export function Browser({ url, className = "", children }) {
   );
 }
 
+// The status bar takes the colour of the page header (--bar), so the capture looks like it sits under a real one.
 export function Phone({ className = "", children }) {
   return (
     <div className={`phone ${className}`}>
-      <span className="phone-cam" aria-hidden="true" />
-      <div className="phone-view">{children}</div>
+      <div className="phone-view">
+        <div className="phone-bar" aria-hidden="true">
+          <span className="phone-time">9:41</span>
+          <StatusIcons className="phone-sys" />
+        </div>
+        <div className="phone-page">{children}</div>
+      </div>
+      <span className="phone-island" aria-hidden="true" />
     </div>
   );
 }

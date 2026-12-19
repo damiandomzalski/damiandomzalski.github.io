@@ -74,7 +74,8 @@
       "since": "Feb 2026",
       "theme": {
         "c1": "#a35cf5",
-        "c2": "#ec5fb8"
+        "c2": "#ec5fb8",
+        "bar": "#0a0813"
       }
     },
     {
@@ -118,7 +119,8 @@
       "steps": 3,
       "theme": {
         "c1": "#fbbf24",
-        "c2": "#ff8a1f"
+        "c2": "#ff8a1f",
+        "bar": "#09090b"
       }
     },
     {
@@ -155,7 +157,8 @@
       "since": "Oct 2026",
       "theme": {
         "c1": "#ff6a4d",
-        "c2": "#ffc93d"
+        "c2": "#ffc93d",
+        "bar": "#fff8f2"
       }
     },
     {
@@ -192,7 +195,8 @@
       "since": "Oct 2026",
       "theme": {
         "c1": "#6ee7b7",
-        "c2": "#10b981"
+        "c2": "#10b981",
+        "bar": "#111f33"
       }
     },
     {
@@ -228,7 +232,8 @@
       "since": "Oct 2026",
       "theme": {
         "c1": "#e8c97e",
-        "c2": "#2fa58b"
+        "c2": "#2fa58b",
+        "bar": "#0a1f1b"
       }
     },
     {
@@ -264,7 +269,8 @@
       "since": "Dec 2026",
       "theme": {
         "c1": "#ebd2ae",
-        "c2": "#b8956a"
+        "c2": "#b8956a",
+        "bar": "#f6f2ea"
       }
     }
   ],
@@ -306,6 +312,19 @@
       "tags": [
         "Vanilla JS",
         "Inline SVG"
+      ]
+    },
+    {
+      "name": "Ewa Uchwał Nieruchomości",
+      "year": "2026",
+      "kind": "Client",
+      "status": "Live",
+      "url": "https://eunieruchomosci.pl",
+      "preview": "also-eunieruchomosci.webp",
+      "blurb": "Boutique real estate agency in Warsaw. A custom WordPress theme and plugin handle listings, off-market offers, home staging makeovers and saved enquiries, with no page builder.",
+      "tags": [
+        "WordPress",
+        "Custom theme"
       ]
     },
     {

@@ -472,52 +472,92 @@ button {
   max-width: none;
 }
 
+/* Phone frame. Every size is a multiple of --u, which is 1% of the phone's width where container units
+   exist, so the bezel, corners and status bar scale with whatever width the layout gives the phone. */
 .phone {
-  --pr: 34px;
-  --pp: 7px;
+  --u: 1.6px;
   position: relative;
-  aspect-ratio: 9 / 19;
-  padding: calc(var(--pp) * 2 + 1px) var(--pp) var(--pp);
-  border-radius: var(--pr);
-  background: linear-gradient(150deg, #34343e, #101015 55%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 36px 70px -22px rgba(0, 0, 0, 0.95),
-    0 0 90px -24px rgba(var(--c1-rgb), 0.55);
+  aspect-ratio: 9 / 18.8;
+  container-type: inline-size;
+  border-radius: 14% / 6.7%;
+  background: linear-gradient(155deg, #6c6c78 0%, #2b2b33 24%, #17171c 58%, #3d3d47 100%);
+  box-shadow: 0 36px 70px -22px rgba(0, 0, 0, 0.95), 0 0 90px -24px rgba(var(--c1-rgb), 0.55);
 }
-.phone-cam {
+@supports (width: 1cqw) {
+  .phone {
+    --u: 1cqw;
+  }
+}
+/* black bezel inside the metal rim */
+.phone::before {
+  content: "";
   position: absolute;
-  top: calc(var(--pp) * 0.7);
-  left: 50%;
-  width: 34%;
-  height: 5px;
-  transform: translateX(-50%);
-  border-radius: 3px;
-  background: #040406;
+  inset: calc(0.7 * var(--u));
+  border-radius: calc(13.3 * var(--u));
+  background: #050507;
 }
 .phone-view {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: calc(var(--pr) - var(--pp));
+  position: absolute;
+  inset: calc(3.4 * var(--u));
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(10.6 * var(--u));
   overflow: hidden;
-  background: #0b0b10;
+  background: var(--bar, #0b0b10);
 }
-.phone-view img {
+/* glass reflection */
+.phone-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 32%);
+}
+.phone-bar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(11.2 * var(--u));
+  padding: 0 calc(7.4 * var(--u)) 0 calc(9 * var(--u));
+  background: var(--bar, #0b0b10);
+  color: var(--bar-ink, #fff);
+  font-size: calc(4.4 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.phone-sys {
+  width: calc(15.8 * var(--u));
+  height: auto;
+}
+.phone-island {
+  position: absolute;
+  z-index: 3;
+  top: calc(6 * var(--u));
+  left: 50%;
+  width: calc(28 * var(--u));
+  height: calc(8.4 * var(--u));
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #000;
+}
+.phone-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.phone-page img {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: auto;
   max-width: none;
-}
-
-@media (max-width: 640px) {
-  .phone {
-    --pr: 20px;
-    --pp: 5px;
-  }
-  .phone-cam {
-    height: 4px;
-  }
 }
 
 /* ---------- reduced motion ---------- */

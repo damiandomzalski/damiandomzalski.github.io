@@ -8,7 +8,7 @@
     "lede": "At Measure Studio I build data pipelines for a social media intelligence platform. On the side I build and run my own products, including their backends, payments and hosting.",
     "manifesto": "All six are in production. I build, launch and run each one myself, mostly on Rails and PostgreSQL. Four of them use AI models: for selfie analysis, news summaries, price suggestions and tarot readings.",
     "bio": [
-      "I have nine years of experience, mostly in Ruby on Rails. At Measure Studio I build the data pipelines and application features behind social media intelligence for major brands. Before that I was a Rails developer and team leader at Netguru.",
+      "I have been building web apps since I was 13, mostly in Ruby on Rails. At Measure Studio I build the data pipelines and application features behind social media intelligence for major brands. Before that I was a Rails developer and team leader at Netguru.",
       "On the side I build and launch my own products: FirstVibe, FlashFeed, MamFarta, Monivo, PodZnakiem and Calerne. That includes the database schema, payments and keeping the services running. My whole career has been remote, and I still enjoy the occasional in-person sprint.",
       "Off the keyboard: swimming, basketball and martial arts."
     ],
@@ -404,7 +404,7 @@
       "label": "posts analysed at Measure Studio"
     },
     {
-      "value": "9+",
+      "value": "13+",
       "label": "years building web apps"
     }
   ],

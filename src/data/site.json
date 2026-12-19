@@ -328,6 +328,19 @@
       ]
     },
     {
+      "name": "Sapori Ristorante",
+      "year": "2026",
+      "kind": "Client",
+      "status": "Live",
+      "url": "https://saporiristorante.pl",
+      "preview": "also-saporiristorante.webp",
+      "blurb": "Website for an Italian restaurant in Reda, next to the Aquapark. A custom WordPress theme with the full menu and prices, opening hours, directions and structured data for search.",
+      "tags": [
+        "WordPress",
+        "Custom theme"
+      ]
+    },
+    {
       "name": "ZgadajmySie",
       "year": "2025",
       "kind": "Product",
